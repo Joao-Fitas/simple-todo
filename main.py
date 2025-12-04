@@ -33,16 +33,21 @@ def main():
         # Atualmente o suporte a "urgent" NÃO está implementado.
     elif cmd == "add":
         args = sys.argv[2:]
-        is_urgent=False:
-        if "--urgent" in args:
-            is_urgent = True
-            args.remove("--urgent")
+    
         if not args:
             print("Error: missing description")
             return
+        urgent = False
+        if args[0] == "--urgent"
+            urgent = True
+            args = args[1:]
+            if not args:
+                print("Error: missing description for urgent task")
+                return
+
         description = " ".join(args)
         # Por enquanto, chama add_task sem o parâmetro urgent (default).
-        manager.add_task(description)
+        manager.add_task(description, urgent=urgent)
     elif cmd == "done":
         if len(sys.argv) < 3:
             print("Error: missing id")
