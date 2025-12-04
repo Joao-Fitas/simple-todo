@@ -31,7 +31,12 @@ def main():
         # 3. Alterar o JSON para guardar um campo "urgent": true/false
         #
         # Atualmente o suporte a "urgent" NÃO está implementado.
+    elif cmd == "add":
         args = sys.argv[2:]
+        is_urgent=False:
+        if "--urgent" in args:
+            is_urgent = True
+            args.remove("--urgent")
         if not args:
             print("Error: missing description")
             return
